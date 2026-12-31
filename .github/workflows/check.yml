@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: soulteary/stargate
-          ref: c7cdbf2cbb0c516d596be40bb7c8b3ea43fb0b22 # Stargate v1.8.0
+          ref: 830f13f3d35c355a56280d65125393a5fda144da # Stargate v1.8.6
           path: stargate
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -45,7 +45,7 @@ jobs:
           python3 tools/package.py --stargate stargate
           python3 tools/package.py --stargate stargate --output "$RUNNER_TEMP/repeated"
           diff -r dist "$RUNNER_TEMP/repeated"
-          python3 -m zipfile -e dist/deep-space-1.0.0.zip "$RUNNER_TEMP/extracted"
+          python3 -m zipfile -e dist/deep-space-1.0.1.zip "$RUNNER_TEMP/extracted"
           go -C stargate run ./src/cmd/themecheck "$RUNNER_TEMP/extracted"
       - name: Install Chromium
         run: |

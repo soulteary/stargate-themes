@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.1] - 2027-01-01
+
+- Check Deep Space packages against Stargate v1.8.6.
+- Update the example stack to Traefik v3.8.3, Stargate 1.8.6 and Hello 2.3.5.
+- Keep the existing theme contract and minimum Stargate version.
+
 ## [1.0.0] - 2026-11-18
 
 ### Added

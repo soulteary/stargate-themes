@@ -25,8 +25,8 @@ CI pins the Stargate source revision in [the workflow](.github/workflows/check.y
 It does not work with builds that only support external template overrides.
 Both the manifest and UI contract are version `1`.
 
-Download `deep-space-1.0.0.zip` and `index.json` from the
-[v1.0.0 release](https://github.com/soulteary/stargate-themes/releases/tag/v1.0.0).
+Download `deep-space-1.0.1.zip` and `index.json` from the
+[v1.0.1 release](https://github.com/soulteary/stargate-themes/releases/tag/v1.0.1).
 Check the archive SHA-256 against the index, then extract it into a directory.
 You can also copy `themes/deep-space` from a checkout. Set the directory path:
 
@@ -72,7 +72,7 @@ go -C ../stargate run ./src/cmd/themecheck "$PWD/themes/deep-space"
 python3 tools/package.py --stargate ../stargate
 ```
 
-The packager first runs Stargate's validator, then writes `dist/deep-space-1.0.0.zip`
+The packager first runs Stargate's validator, then writes `dist/deep-space-1.0.1.zip`
 and `dist/index.json`. The index includes package size, SHA-256, theme version,
 contract versions and the runtime resource digest. Archives have sorted entries,
 fixed timestamps and file permissions. Identical sources produce identical

@@ -1,6 +1,6 @@
 # Deep Space with Docker Compose
 
-This example runs Stargate v1.8.0 with Deep Space 1.0.0, Traefik and a protected
+This example runs Stargate v1.8.6 with Deep Space 1.0.1, Traefik and a protected
 Hello service. It uses local HTTP, a shared password and in-memory sessions.
 Restarting Stargate clears those sessions. It does not require Warden or Herald.
 
@@ -25,14 +25,14 @@ mkdir -p downloads themes
 ## Download and verify
 
 Download the ZIP, index and checksum manifest from the
-[v1.0.0 theme release](https://github.com/soulteary/stargate-themes/releases/tag/v1.0.0):
+[v1.0.1 theme release](https://github.com/soulteary/stargate-themes/releases/tag/v1.0.1):
 
 ```sh
 (
   set -e
-  THEME_RELEASE=https://github.com/soulteary/stargate-themes/releases/download/v1.0.0
+  THEME_RELEASE=https://github.com/soulteary/stargate-themes/releases/download/v1.0.1
 
-  for FILE in deep-space-1.0.0.zip index.json checksums.txt; do
+  for FILE in deep-space-1.0.1.zip index.json checksums.txt; do
     curl --fail --location --retry 3 \
       --output "downloads/${FILE}" \
       "${THEME_RELEASE}/${FILE}"
@@ -56,13 +56,13 @@ Both files must report `OK` before installation. The ZIP's SHA-256 for this
 release is also pinned below:
 
 ```text
-6c4b861e0243fe3e83e57e6f8657eace3c29962804c2e75135679daef1524403
+08c818ddbe70b6d6c0a9449ee557333a3a1bec4ef24f61213879831b3fca53e2
 ```
 
 Compare it with:
 
 ```sh
-openssl dgst -sha256 downloads/deep-space-1.0.0.zip
+openssl dgst -sha256 downloads/deep-space-1.0.1.zip
 ```
 
 ## Install the theme
@@ -71,7 +71,7 @@ For a fresh installation:
 
 ```sh
 mkdir -p themes/deep-space
-unzip downloads/deep-space-1.0.0.zip -d themes/deep-space
+unzip downloads/deep-space-1.0.1.zip -d themes/deep-space
 
 chmod 755 themes themes/deep-space themes/deep-space/assets
 chmod 644 \
@@ -187,8 +187,8 @@ on every replica. Reload open browser pages after a theme change.
 The example uses `COOKIE_SECURE=false` and a plaintext password for local HTTP.
 For production, configure HTTPS, use `COOKIE_SECURE=true`, and store passwords
 with bcrypt. Preserve existing Redis and authentication configuration when
-adding a theme. See Stargate's [deployment guide](https://github.com/soulteary/stargate/blob/v1.8.0/docs/enUS/DEPLOYMENT.md)
-and [theme guide](https://github.com/soulteary/stargate/blob/v1.8.0/docs/enUS/THEMES.md).
+adding a theme. See Stargate's [deployment guide](https://github.com/soulteary/stargate/blob/v1.8.6/docs/enUS/DEPLOYMENT.md)
+and [theme guide](https://github.com/soulteary/stargate/blob/v1.8.6/docs/enUS/THEMES.md).
 
 Stop the local example with:
 
